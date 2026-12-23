@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+._*
+
+# 作業用ファイル（デザイン案など）
+.superpowers/
+
+# 個人用の設定
+.claude/settings.local.json
+CLAUDE.local.md
+.vscode/
+.idea/
+
+# 秘密情報
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 依存パッケージ・ログ・一時ファイル
+node_modules/
+coverage/
+*.log
+*.swp
+*~
