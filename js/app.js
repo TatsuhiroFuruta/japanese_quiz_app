@@ -72,6 +72,7 @@ function showQuestion() {
   player = null;
 
   $('number').textContent = `第${toKanji(quiz.index + 1)}問`;
+  $('instruction').textContent = `${isMorse ? 'この信号' : '下線部'}とニュアンスの近いものを選びなさい`;
   $('text').hidden = isMorse;
   $('morse').hidden = !isMorse;
   if (isMorse) renderMorse(question.morse);

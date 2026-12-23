@@ -70,6 +70,16 @@ test('モールス再生中に次へ進むと、音もランプも止まる', (t
   assert.equal($('play').textContent, '再生');
 });
 
+test('問題文は、モールスの八・九問目だけ「この信号と」になる', () => {
+  $('start').click();
+  for (let i = 0; i < 10; i++) {
+    const target = i === 7 || i === 8 ? 'この信号' : '下線部';
+    assert.equal($('instruction').textContent, `${target}とニュアンスの近いものを選びなさい`);
+    answer();
+    $('next').click();
+  }
+});
+
 test('結果からタイトルに戻り、一問目から始め直せる', () => {
   $('start').click();
   for (let i = 0; i < 10; i++) { answer(); $('next').click(); }
