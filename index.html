@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本語力検定？〜清く、正しく、美しく〜</title>
+  <meta name="description" content="下線部とニュアンスの近いものを選びなさい。全十問。">
+  <meta name="theme-color" content="#f8f4ea">
+  <meta property="og:title" content="日本語力検定？〜清く、正しく、美しく〜">
+  <meta property="og:description" content="下線部とニュアンスの近いものを選びなさい。全十問。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.invalid/">
+  <meta property="og:image" content="https://example.invalid/assets/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="title" class="screen">
+      <h1 class="logo">
+        <span class="visually-hidden">日本語力検定？〜清く、正しく、美しく〜</span>
+        <span class="logo-part logo-top" aria-hidden="true"></span>
+        <span class="logo-part logo-bottom" aria-hidden="true"></span>
+        <span class="logo-part logo-sub" aria-hidden="true"></span>
+      </h1>
+      <button type="button" id="start" class="pop start">始める</button>
+    </section>
+
+    <section id="question" class="screen" hidden>
+      <header class="bar">
+        <h2 id="number" tabindex="-1"></h2>
+        <span>全十問</span>
+      </header>
+      <p class="instruction">下線部とニュアンスの近いものを選びなさい</p>
+      <p id="text" class="text"></p>
+      <div id="morse" class="morse">
+        <div class="morse-controls">
+          <div id="lamp" class="lamp" aria-hidden="true"></div>
+          <button type="button" id="play" class="pop play">再生</button>
+        </div>
+        <div id="code" class="code" role="img" aria-label="モールス信号"></div>
+      </div>
+      <ul id="choices" class="choices"></ul>
+      <div id="feedback" class="feedback" hidden>
+        <div id="verdict" class="verdict" tabindex="-1">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="mark-correct" cx="50" cy="50" r="38"/>
+            <path class="mark-wrong" d="M18 18 82 82M82 18 18 82"/>
+          </svg>
+          <div>
+            <strong id="verdict-label"></strong>
+            <p id="explanation"></p>
+          </div>
+          <ul id="decoded" class="decoded" aria-label="モールス信号の読み方"></ul>
+        </div>
+        <button type="button" id="next" class="pop next"></button>
+      </div>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <h2 id="score" class="score" tabindex="-1">
+        <span class="score-total">十問中</span>
+        <span id="score-number" class="score-number"></span>
+        <span class="score-unit">問正解</span>
+      </h2>
+      <a id="share" class="pop share" target="_blank" rel="noopener">Xでシェア</a>
+      <button type="button" id="retry" class="pop retry">もう一度挑戦する</button>
+    </section>
+  </main>
+</body>
+</html>
