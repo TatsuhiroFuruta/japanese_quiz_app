@@ -186,8 +186,6 @@ ul { list-style: none; }
 .score-number {
   margin: 12px 0 22px;
   color: var(--pink);
-  font-family: var(--round);
-  font-weight: 900;
   font-size: 136px;
   line-height: 1;
   -webkit-text-stroke: 12px #fff;
