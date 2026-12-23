@@ -67,6 +67,7 @@ function renderDecoded() {
 function showQuestion() {
   const { question, choices } = quiz.current();
   const isMorse = question.morse !== null;
+  player?.stop();
   symbols = [];
   player = null;
 
