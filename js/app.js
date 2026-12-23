@@ -133,6 +133,7 @@ function startQuiz() {
 
 $('start').addEventListener('click', startQuiz);
 $('retry').addEventListener('click', startQuiz);
+$('home').addEventListener('click', () => show('title', $('start')));
 $('next').addEventListener('click', () => {
   quiz.next();
   if (quiz.finished) showResult();

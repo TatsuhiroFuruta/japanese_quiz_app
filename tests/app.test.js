@@ -26,32 +26,33 @@ class FakeElement {
   scrollIntoView() {}
 }
 
-test('モールス再生中に次へ進むと、音もランプも止まる', async (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout'] });
-  const nodes = {};
-  const $ = (id) => (nodes[id] ??= new FakeElement());
-  let sounding = 0;
-  globalThis.document = {
-    getElementById: $,
-    createElement: () => new FakeElement(),
-    querySelector: () => ({ content: 'https://a.example/' }),
-  };
-  globalThis.window = { scrollTo() {} };
-  globalThis.matchMedia = () => ({ matches: true });
-  globalThis.AudioContext = class {
-    currentTime = 0;
-    resume() { return Promise.resolve(); }
-    createGain() { return { gain: { setTargetAtTime() {} }, connect: (node) => node }; }
-    createOscillator() {
-      return { frequency: {}, connect: (node) => node, start() { sounding++; }, stop() { sounding--; } };
-    }
-  };
-  await import('../js/app.js');
+const nodes = {};
+const $ = (id) => (nodes[id] ??= new FakeElement());
+let sounding = 0;
+globalThis.document = {
+  getElementById: $,
+  createElement: () => new FakeElement(),
+  querySelector: () => ({ content: 'https://a.example/' }),
+};
+globalThis.window = { scrollTo() {} };
+globalThis.matchMedia = () => ({ matches: true });
+globalThis.AudioContext = class {
+  currentTime = 0;
+  resume() { return Promise.resolve(); }
+  createGain() { return { gain: { setTargetAtTime() {} }, connect: (node) => node }; }
+  createOscillator() {
+    return { frequency: {}, connect: (node) => node, start() { sounding++; }, stop() { sounding--; } };
+  }
+};
+await import('../js/app.js');
 
-  const answer = () => {
-    const text = questions.find((_, i) => $('number').textContent === `第${'一二三四五六七八九十'[i]}問`).answer;
-    $('choices').querySelectorAll().find((button) => button.textContent === text).click();
-  };
+function answer() {
+  const text = questions.find((_, i) => $('number').textContent === `第${'一二三四五六七八九十'[i]}問`).answer;
+  $('choices').querySelectorAll().find((button) => button.textContent === text).click();
+}
+
+test('モールス再生中に次へ進むと、音もランプも止まる', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
   $('start').click();
   for (let i = 0; i < 7; i++) { answer(); $('next').click(); }
   assert.equal($('number').textContent, '第八問');
@@ -67,6 +68,21 @@ test('モールス再生中に次へ進むと、音もランプも止まる', as
   assert.equal(sounding, 0);
   assert.equal($('lamp').classes.has('on'), false);
   assert.equal($('play').textContent, '再生');
+});
+
+test('結果からタイトルに戻り、一問目から始め直せる', () => {
+  $('start').click();
+  for (let i = 0; i < 10; i++) { answer(); $('next').click(); }
+  assert.equal($('result').hidden, false);
+  assert.equal($('score-number').textContent, '十');
+
+  $('home').click();
+  assert.equal($('title').hidden, false);
+  assert.equal($('result').hidden, true);
+
+  $('start').click();
+  assert.equal($('title').hidden, true);
+  assert.equal($('number').textContent, '第一問');
 });
 
 test('Google Fontsの読み込みを待たずに画面を表示する', () => {
