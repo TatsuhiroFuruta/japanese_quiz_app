@@ -38,6 +38,7 @@
     <section id="question" class="screen" hidden>
       <header class="bar">
         <h2 id="number" tabindex="-1"></h2>
+        <button type="button" id="help" class="pop help">お助け</button>
         <span>全十問</span>
       </header>
       <p id="instruction" class="instruction"></p>
@@ -48,6 +49,10 @@
           <button type="button" id="play" class="pop play">再生</button>
         </div>
         <div id="code" class="code" role="img" aria-label="モールス信号"></div>
+      </div>
+      <div id="help-note" class="help-note" tabindex="-1" hidden>
+        <img id="help-note-image" alt="" width="46" height="46">
+        <p id="help-note-text"></p>
       </div>
       <ul id="choices" class="choices"></ul>
       <div id="feedback" class="feedback" hidden>
@@ -74,8 +79,24 @@
       </h2>
       <a id="share" class="pop share" target="_blank" rel="noopener">Xでシェア</a>
       <button type="button" id="retry" class="pop retry">もう一度挑戦する</button>
-      <button type="button" id="home" class="home">タイトルに戻る</button>
+      <button type="button" id="home" class="text-button">タイトルに戻る</button>
     </section>
   </main>
+
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div id="help-menu" class="help-panel">
+      <h2 id="help-title">お助け</h2>
+      <p class="help-rule">この問題で使えるのは、ひとつだけ</p>
+      <ul id="help-list" class="help-list"></ul>
+      <button type="button" id="help-close" class="text-button">閉じる</button>
+    </div>
+    <div id="help-result" class="help-panel" hidden>
+      <h2 id="help-name" tabindex="-1"></h2>
+      <img id="help-image" class="help-image" alt="" width="640" height="640">
+      <ul id="help-picks" class="help-picks" aria-label="選んだ選択肢"></ul>
+      <p id="help-line" class="help-line"></p>
+      <button type="button" id="help-return" class="pop next">問題に戻る</button>
+    </div>
+  </dialog>
 </body>
 </html>

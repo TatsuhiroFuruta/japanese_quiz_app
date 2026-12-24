@@ -1,3 +1,4 @@
+import { helps } from './helps.js';
 import { questions } from './questions.js';
 import { createQuiz } from './quiz.js';
 import { buildTimeline, encodeMorse } from './morse.js';
@@ -64,6 +65,70 @@ function renderDecoded() {
     element('li', '', `${kana} ${code.replaceAll('.', '・').replaceAll('-', '－')}`)));
 }
 
+function renderHelpMenu() {
+  $('help-list').replaceChildren(...helps.map(({ id, name, description, image }) => {
+    const used = quiz.isHelpUsed(id);
+    const picture = element('img');
+    picture.src = image;
+    picture.alt = '';
+    const text = element('span');
+    text.append(
+      element('strong', '', name),
+      ...(used ? [element('span', 'used', '使用済み')] : []),
+      element('span', 'description', description),
+    );
+    const button = element('button', `help-item ${id}`);
+    button.type = 'button';
+    button.disabled = used;
+    button.append(picture, text);
+    button.addEventListener('click', () => useHelp(id));
+    const item = element('li');
+    item.append(button);
+    return item;
+  }));
+}
+
+function openHelp() {
+  player?.stop();
+  $('help-menu').hidden = false;
+  $('help-result').hidden = true;
+  $('help-dialog').setAttribute('aria-labelledby', 'help-title');
+  $('help-dialog').showModal();
+}
+
+// 選んだ時点で問題の画面にも反映するので、モーダルをどう閉じても結果は残る
+function useHelp(id) {
+  const result = quiz.useHelp(id);
+  if (!result) return;
+  const { name, image, note } = helps.find((help) => help.id === id);
+  const { question, choices } = quiz.current();
+  const line = note ?? question.tanuki;
+
+  $('help').disabled = true;
+  $('help-note').hidden = false;
+  $('help-note').classList.toggle('speech', note === null);
+  $('help-note-image').src = image;
+  $('help-note-text').textContent = line;
+  [...$('choices').querySelectorAll('button')].forEach((button, i) => {
+    if (!result.picks.includes(choices[i])) return;
+    button.classList.add('picked');
+    button.append(element('span', 'visually-hidden', `（${note.split('が')[0]}が選択）`));
+  });
+
+  $('help-name').textContent = name;
+  $('help-image').src = image;
+  $('help-picks').hidden = note === null;
+  $('help-picks').replaceChildren(...result.picks.map((choice) =>
+    element('li', `pop choice picked tone-${choices.indexOf(choice)}`, choice)));
+  $('help-line').hidden = note !== null;
+  $('help-line').textContent = line;
+  $('help-menu').hidden = true;
+  $('help-result').hidden = false;
+  $('help-dialog').setAttribute('aria-labelledby', 'help-name');
+  $('help-dialog').scrollTop = 0;
+  $('help-name').focus({ preventScroll: true });
+}
+
 function showQuestion() {
   const { question, choices } = quiz.current();
   const isMorse = question.morse !== null;
@@ -78,8 +143,13 @@ function showQuestion() {
   if (isMorse) renderMorse(question.morse);
   else renderText(question);
 
-  $('choices').replaceChildren(...choices.map((choice) => {
-    const button = element('button', 'pop choice', choice);
+  $('help').hidden = typeof $('help-dialog').showModal !== 'function';
+  $('help').disabled = !quiz.canUseHelp;
+  $('help-note').hidden = true;
+  renderHelpMenu();
+
+  $('choices').replaceChildren(...choices.map((choice, i) => {
+    const button = element('button', `pop choice tone-${i}`, choice);
     button.type = 'button';
     button.addEventListener('click', () => answer(choice));
     const item = element('li');
@@ -97,9 +167,13 @@ function answer(choice) {
   const result = quiz.answer(choice);
   if (!result) return;
   player?.stop();
+  $('help').disabled = true;
+  $('help-note').hidden = true;
 
   [...$('choices').querySelectorAll('button')].forEach((button, i) => {
     button.disabled = true;
+    button.classList.remove('picked');
+    button.textContent = choices[i]; // お助けの読み上げ用の文も消える
     if (choices[i] === question.answer) {
       button.classList.add('correct');
       button.append(element('span', 'tag', '◯ 正解'));
@@ -147,4 +221,14 @@ $('play').addEventListener('click', () => {
     $('play').textContent = '停止';
     player.play();
   }
+});
+$('help').addEventListener('click', openHelp);
+for (const id of ['help-close', 'help-return']) {
+  $(id).addEventListener('click', () => $('help-dialog').close());
+}
+$('help-dialog').addEventListener('click', (event) => {
+  if (event.target === $('help-dialog')) $('help-dialog').close(); // 外側を押したとき
+});
+$('help-dialog').addEventListener('close', () => {
+  if ($('help').disabled) $('help-note').focus({ preventScroll: true });
 });

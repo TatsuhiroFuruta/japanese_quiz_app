@@ -24,3 +24,6 @@ coverage/
 *.log
 *.swp
 *~
+
+# 加工前の元画像（手元だけに保管）
+assets/source/
