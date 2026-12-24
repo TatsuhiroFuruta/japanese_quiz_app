@@ -7,6 +7,8 @@
 
 なぜ、タイトルに?がついているのか、プレイしてからのお楽しみ！
 
+遊ぶ: https://tatsuhirofuruta.github.io/japanese_quiz_app/
+
 ## 技術スタック
 
 - HTML
